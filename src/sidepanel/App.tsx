@@ -271,6 +271,8 @@ export function App() {
       }
       if (err instanceof LLMProviderError && err.message === 'MANAGED_PROXY_NOT_CONFIGURED') {
         setErrorMsg(t(lang, 'managedProxyNotReadyError'));
+      } else if (err instanceof LLMProviderError && err.message === 'CLOUD_NOT_CONFIGURED') {
+        setErrorMsg(t(lang, 'cloudNotConfiguredError'));
       } else if (err instanceof LLMProviderError && err.message === 'QUOTA_EXCEEDED') {
         setErrorMsg(t(lang, 'quotaExceededError'));
         setUpgradeOpen(true);

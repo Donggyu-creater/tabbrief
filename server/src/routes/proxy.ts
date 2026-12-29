@@ -67,6 +67,22 @@ export function createProxyRoutes(deps: RouteDeps) {
       }
     }
 
+    const hasUpstreamKey =
+      (deps.config.managedLlmProvider === 'openai' && Boolean(deps.config.openaiApiKey)) ||
+      (deps.config.managedLlmProvider === 'gemini' && Boolean(deps.config.geminiApiKey)) ||
+      (deps.config.managedLlmProvider === 'anthropic' && Boolean(deps.config.anthropicApiKey));
+
+    if (!hasUpstreamKey) {
+      return c.json(
+        {
+          code: 'CLOUD_NOT_CONFIGURED',
+          error:
+            'TabBrief Cloud managed proxy is rolling out soon. Please switch to BYOK (OpenAI, Gemini, or Anthropic API key) in Settings.',
+        },
+        503,
+      );
+    }
+
     try {
       const result = await callUpstreamLLM(body, deps.config, deps.fetchFn ?? fetch);
 

@@ -100,6 +100,8 @@ const ko = {
   quotaExceededError: '오늘의 무료 생성 한도(일 3회)를 모두 사용했습니다. Pro로 업그레이드하거나 BYOK 모드로 전환해 주세요.',
   permissionDeniedError: '탭 본문을 읽기 위한 웹사이트 접근 권한이 거부되었습니다. 권한을 허용한 뒤 다시 시도해 주세요.',
   managedProxyNotReadyError: 'TabBrief Cloud를 사용하려면 설정에서 백엔드 서버 URL을 입력해 주세요.',
+  cloudNotConfiguredError:
+    'TabBrief Cloud 프록시가 곧 오픈 예정입니다. 지금은 설정에서 BYOK(Gemini · OpenAI · Claude API 키)를 선택해 바로 무료로 사용하실 수 있어요.',
   noTabsExtractedError: '선택한 탭에서 텍스트를 추출하지 못했습니다. 일반 웹페이지(https://) 탭을 선택해 주세요.',
   backToSelection: '탭 선택으로',
   newComparison: '새 비교',
@@ -120,6 +122,8 @@ const ko = {
   notionSectionTitle: 'Notion OAuth 연동',
   notionSectionDesc: '비교표와 의사결정 브리프를 원클릭으로 Notion 페이지에 저장합니다.',
   notionBackendNeeded: 'Notion 연동과 TabBrief Cloud를 사용하려면 백엔드 서버 URL이 필요합니다.',
+  notionComingSoon:
+    'Notion OAuth 원클릭 저장이 곧 오픈 예정입니다. 지금은 위의 "Markdown" 복사 버튼으로 복사한 뒤 Notion에 바로 붙여넣기 하실 수 있어요!',
   settingsBackendUrlLabel: 'TabBrief 백엔드 서버 URL',
   upgradeMonthlyCta: 'Pro 월간 시작 ($8/월)',
   upgradeLifetimeCta: '평생 이용권 구매 ($29)',
@@ -218,6 +222,8 @@ const en: Record<keyof typeof ko, string> = {
   quotaExceededError: 'You reached today’s free limit (3 briefs/day). Upgrade to Pro or switch to BYOK.',
   permissionDeniedError: 'Website access permission was denied. Please grant access to read selected tabs and try again.',
   managedProxyNotReadyError: 'Please enter your TabBrief backend server URL in Settings to use TabBrief Cloud.',
+  cloudNotConfiguredError:
+    'TabBrief Cloud proxy is rolling out soon. Switch to BYOK (Gemini, OpenAI, or Claude API key) in Settings to generate briefs right away.',
   noTabsExtractedError: 'Could not extract readable text from the selected tabs. Please pick standard http/https pages.',
   backToSelection: 'Back to Tabs',
   newComparison: 'New Brief',
@@ -238,6 +244,8 @@ const en: Record<keyof typeof ko, string> = {
   notionSectionTitle: 'Notion OAuth Integration',
   notionSectionDesc: 'Save comparison matrices and decision briefs directly into Notion with one click.',
   notionBackendNeeded: 'Set your TabBrief backend server URL to enable Notion OAuth and Cloud proxy.',
+  notionComingSoon:
+    'One-click Notion OAuth sync is rolling out soon. Meanwhile, click "Markdown" above and paste directly into any Notion page.',
   settingsBackendUrlLabel: 'TabBrief Backend Server URL',
   upgradeMonthlyCta: 'Start Pro Monthly ($8/mo)',
   upgradeLifetimeCta: 'Buy Lifetime ($29)',

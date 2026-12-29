@@ -107,7 +107,13 @@ export function NotionExportPanel({ settings, result, onClose }: NotionExportPan
         </div>
       )}
 
-      {backendUrl && !loading && status && !status.connected && (
+      {backendUrl && !loading && status && !status.connected && status.configured === false && (
+        <div className="mt-2 rounded-lg border border-indigo-100 bg-indigo-50/60 p-2.5 text-[11px] leading-relaxed text-indigo-900">
+          {t(lang, 'notionComingSoon')}
+        </div>
+      )}
+
+      {backendUrl && !loading && status && !status.connected && status.configured !== false && (
         <div className="mt-2 flex flex-col gap-2">
           <p className="text-[11px] leading-relaxed text-slate-500">{t(lang, 'notionSectionDesc')}</p>
           <div className="flex gap-1.5">

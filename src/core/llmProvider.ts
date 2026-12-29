@@ -280,6 +280,9 @@ export class ManagedProxyProvider implements LLMProvider {
       if (res.status === 429) {
         throw new LLMProviderError(this.id, 'QUOTA_EXCEEDED', 429);
       }
+      if (res.status === 503 && errBody.includes('CLOUD_NOT_CONFIGURED')) {
+        throw new LLMProviderError(this.id, 'CLOUD_NOT_CONFIGURED', 503);
+      }
       throw new LLMProviderError(
         this.id,
         `Managed Proxy error (${res.status}): ${extractApiErrorMessage(errBody)}`,
