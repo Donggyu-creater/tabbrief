@@ -1,0 +1,13 @@
+# Keep dist/ and node_modules/ for Cloud Run --no-build uploads
+.git/
+.env
+.env.*
+data/
+tests/
+Dockerfile
+README.md
+*.map
+*.d.ts
+*.tsbuildinfo
+node_modules/.cache/
+coverage/

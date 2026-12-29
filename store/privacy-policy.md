@@ -43,7 +43,7 @@ We do **not** collect browsing history, read tabs you did not select, use data f
 TabBrief's use of information received from Chrome APIs adheres to the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements. Data is used only to provide the user-facing comparison feature.
 
 ### 6. Contact
-[연락처 이메일 / contact email]
+jsa2455@gmail.com
 
 ---
 
@@ -81,4 +81,4 @@ TabBrief는 방문 기록을 수집하지 않으며, 선택하지 않은 탭은 
 - 서버의 사용량·클라이언트 ID·구매 정보: 아래 이메일로 삭제 요청
 
 ### 5. 문의
-[연락처 이메일 / contact email]
+jsa2455@gmail.com

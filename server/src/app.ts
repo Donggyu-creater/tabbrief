@@ -34,6 +34,7 @@ export function createApp(deps: AppDependencies) {
       ok: true,
       service: 'tabbrief-server',
       version: '0.2.0',
+      storeBackend: deps.config.firestoreDatabaseId ? 'firestore' : 'memory',
       managedProvider: deps.config.managedLlmProvider,
       managedModel: deps.config.managedLlmModel,
       notionConfigured: Boolean(

@@ -63,7 +63,8 @@ npm run build
 | `NOTION_CLIENT_ID` | Notion 시 필수 | Notion Public Integration OAuth Client ID |
 | `NOTION_CLIENT_SECRET` | Notion 시 필수 | Notion Public Integration OAuth Client Secret |
 | `NOTION_REDIRECT_URI` | 선택 | 기본 `${PUBLIC_BASE_URL}/v1/notion/oauth/callback` |
-| `DATA_FILE_PATH` | 선택 | 로컬 JSON 영속화 경로 (예: `./data/tabbrief-store.json`) |
+| `FIRESTORE_DATABASE_ID` | Cloud Run 권장 | 설정 시 다중 인스턴스 대응 `FirestoreStore` 자동 활성화 (예: `tabbrief-db`) |
+| `DATA_FILE_PATH` | 선택 | 로컬 개발용 JSON 영속화 경로 (예: `./data/tabbrief-store.json`) |
 
 ---
 
@@ -93,13 +94,11 @@ npm run build
 
 ---
 
-## 5. Cloud Run 배포 (Dockerfile 포함)
+## 5. Cloud Run 배포 (Firestore 연동 포함)
 
-`server/Dockerfile`이 준비되어 있어 Google Cloud Run에 바로 배포할 수 있습니다.
-
-> **참고 (다중 인스턴스 영속성)**: 현재 기본 저장소(`FileBackedMemoryStore`)는 단일 인스턴스/개발용 JSON 파일 백업 방식입니다. Cloud Run에서 오토스케일링(2개 이상 인스턴스)으로 운영할 때는 `TabBriefStore` 인터페이스를 Firestore 또는 PostgreSQL 구현체로 교체하는 것을 권장합니다.
+`FIRESTORE_DATABASE_ID=tabbrief-db` 환경 변수가 설정되면 서버는 자동으로 `@google-cloud/firestore` 기반 `FirestoreStore`를 사용하며, Cloud Run의 기본 서비스 계정(ADC)으로 인증합니다.
 
 ```bash
-# 1. 확장 프로그램 프로덕션 ZIP 빌드 시 배포된 백엔드 URL 주입
+# 확장 프로그램 프로덕션 ZIP 빌드 시 배포된 백엔드 URL 주입
 VITE_TABBRIEF_BACKEND_URL=https://<YOUR_CLOUD_RUN_URL> npm run package
 ```

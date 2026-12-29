@@ -21,6 +21,8 @@ export interface ServerConfig {
   notionClientSecret: string;
   notionRedirectUri: string;
   dataFilePath?: string;
+  firestoreDatabaseId?: string;
+  gcpProjectId?: string;
 }
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
@@ -62,5 +64,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     notionRedirectUri:
       env.NOTION_REDIRECT_URI || `${publicBaseUrl}/v1/notion/oauth/callback`,
     dataFilePath: env.DATA_FILE_PATH,
+    firestoreDatabaseId: env.FIRESTORE_DATABASE_ID?.trim() || undefined,
+    gcpProjectId: (env.GOOGLE_CLOUD_PROJECT || env.GCP_PROJECT_ID)?.trim() || undefined,
   };
 }
