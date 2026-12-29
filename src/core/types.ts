@@ -95,6 +95,7 @@ export interface ProviderCredentials {
   geminiApiKey: string;
   managedProxyUrl: string;
   managedAuthToken: string;
+  licenseKey?: string;
 }
 
 export interface AppSettings {
@@ -104,6 +105,7 @@ export interface AppSettings {
   models: Record<LLMProviderId, string>;
   credentials: ProviderCredentials;
   simulateFreeLimitInByok: boolean;
+  notionDefaultPageId?: string;
 }
 
 export type BillingPlan = 'free' | 'byok' | 'pro_monthly' | 'pro_lifetime';
@@ -119,6 +121,25 @@ export interface BillingStatus {
   usedToday: number;
   remainingToday: number | null;
   canGenerate: boolean;
+  customerEmail?: string | null;
+  checkoutUrls?: {
+    proMonthly: string;
+    proLifetime: string;
+  };
+}
+
+export interface NotionStatus {
+  connected: boolean;
+  configured: boolean;
+  workspaceName?: string;
+  workspaceIcon?: string | null;
+  connectedAt?: string;
+}
+
+export interface NotionPageOption {
+  id: string;
+  title: string;
+  url: string;
 }
 
 export type PipelineStage =

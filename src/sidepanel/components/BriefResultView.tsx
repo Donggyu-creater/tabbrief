@@ -7,11 +7,12 @@ import {
   Copy,
   Download,
   ExternalLink,
-  FileSpreadsheet,
+  BookOpen,
   Sparkles,
   Table2,
 } from 'lucide-react';
-import type { BriefResult, UILanguage } from '../../core/types';
+import type { AppSettings, BriefResult, UILanguage } from '../../core/types';
+import { NotionExportPanel } from './NotionExportPanel';
 import { getPresetLabel, t } from '../../core/i18n';
 import {
   copyMarkdownToClipboard,
@@ -24,11 +25,13 @@ import { extractDomain } from '../../core/textFragment';
 interface BriefResultViewProps {
   lang: UILanguage;
   result: BriefResult;
+  settings: AppSettings;
   onBack: () => void;
 }
 
-export function BriefResultView({ lang, result, onBack }: BriefResultViewProps) {
+export function BriefResultView({ lang, result, settings, onBack }: BriefResultViewProps) {
   const [feedback, setFeedback] = useState<'md' | 'rich' | 'csv' | null>(null);
+  const [showNotion, setShowNotion] = useState(false);
   const [showWarnings, setShowWarnings] = useState(false);
 
   const flash = (kind: 'md' | 'rich' | 'csv') => {
@@ -134,14 +137,23 @@ export function BriefResultView({ lang, result, onBack }: BriefResultViewProps) 
           </span>
         </button>
 
-        <span
-          className="inline-flex items-center gap-1 rounded-lg border border-dashed border-slate-200 bg-slate-50 px-2 py-1.5 text-[11px] font-medium text-slate-400"
-          title="Coming in Week 2"
+        <button
+          type="button"
+          onClick={() => setShowNotion((v) => !v)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-900 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-2xs transition hover:bg-slate-800"
         >
-          <FileSpreadsheet className="h-3 w-3" />
-          {t(lang, 'exportNotionSoon')}
-        </span>
+          <BookOpen className="h-3.5 w-3.5" />
+          <span>{t(lang, 'exportNotion')}</span>
+        </button>
       </div>
+
+      {showNotion && (
+        <NotionExportPanel
+          settings={settings}
+          result={result}
+          onClose={() => setShowNotion(false)}
+        />
+      )}
 
       {/* Decision Brief Card */}
       <section className="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50/70 via-white to-white p-3.5 shadow-2xs">

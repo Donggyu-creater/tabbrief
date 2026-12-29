@@ -5,9 +5,12 @@ const STORAGE_KEYS = {
   settings: 'tabbrief_settings_v1',
   history: 'tabbrief_history_v1',
   dailyUsage: 'tabbrief_daily_usage_v1',
+  clientId: 'tabbrief_client_id_v1',
 } as const;
 
 const MAX_HISTORY_ITEMS = 40;
+export const DEFAULT_BACKEND_URL: string =
+  (import.meta.env?.VITE_TABBRIEF_BACKEND_URL as string | undefined) || 'http://localhost:8787';
 
 export function getDefaultSettings(): AppSettings {
   return {
@@ -19,10 +22,12 @@ export function getDefaultSettings(): AppSettings {
       openaiApiKey: '',
       anthropicApiKey: '',
       geminiApiKey: '',
-      managedProxyUrl: '',
+      managedProxyUrl: DEFAULT_BACKEND_URL,
       managedAuthToken: '',
+      licenseKey: '',
     },
     simulateFreeLimitInByok: false,
+    notionDefaultPageId: '',
   };
 }
 
@@ -122,3 +127,18 @@ export async function incrementDailyUsage(now = new Date()): Promise<DailyUsage>
   await setRaw(STORAGE_KEYS.dailyUsage, next);
   return next;
 }
+
+export async function getOrCreateClientId(): Promise<string> {
+  const existing = await getRaw<string>(STORAGE_KEYS.clientId);
+  if (existing && /^[a-zA-Z0-9_-]{8,80}$/.test(existing)) {
+    return existing;
+  }
+  const randomPart =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().replace(/-/g, '')
+      : `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+  const created = `tb_${randomPart}`;
+  await setRaw(STORAGE_KEYS.clientId, created);
+  return created;
+}
+

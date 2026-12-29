@@ -24,7 +24,7 @@ const PROVIDERS: Array<{ id: LLMProviderId; label: string; tag?: string }> = [
   { id: 'openai', label: 'OpenAI' },
   { id: 'anthropic', label: 'Anthropic' },
   { id: 'gemini', label: 'Google Gemini' },
-  { id: 'managed_proxy', label: 'TabBrief Cloud', tag: 'Week 2' },
+  { id: 'managed_proxy', label: 'TabBrief Cloud', tag: 'FREE 3/day' },
 ];
 
 export function SettingsView({
@@ -114,7 +114,7 @@ export function SettingsView({
         <div className="mt-3">
           <label className="block text-[11px] font-semibold text-slate-700">
             {draft.provider === 'managed_proxy'
-              ? 'Proxy Endpoint URL (Week 2)'
+              ? t(lang, 'settingsBackendUrlLabel')
               : t(lang, 'settingsApiKeyLabel')}
           </label>
           <div className="relative mt-1">
@@ -180,6 +180,31 @@ export function SettingsView({
           </div>
         </div>
       </section>
+
+      {/* Backend URL (Notion OAuth + Lemon Squeezy) for BYOK users */}
+      {draft.provider !== 'managed_proxy' && (
+        <section className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">
+          <h3 className="text-xs font-bold text-slate-900">{t(lang, 'notionSectionTitle')}</h3>
+          <p className="mt-1 text-[11px] leading-relaxed text-slate-500">
+            {t(lang, 'notionBackendNeeded')}
+          </p>
+          <label className="mt-2.5 block text-[11px] font-semibold text-slate-700">
+            {t(lang, 'settingsBackendUrlLabel')}
+          </label>
+          <input
+            type="text"
+            value={draft.credentials.managedProxyUrl}
+            onChange={(e) =>
+              setDraft((prev) => ({
+                ...prev,
+                credentials: { ...prev.credentials, managedProxyUrl: e.target.value },
+              }))
+            }
+            placeholder="https://api.tabbrief.app"
+            className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50/50 px-3 py-1.5 font-mono text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/15"
+          />
+        </section>
+      )}
 
       {/* Language Card */}
       <section className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs">

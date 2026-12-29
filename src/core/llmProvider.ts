@@ -224,32 +224,42 @@ export class GeminiProvider implements LLMProvider {
 }
 
 /**
- * Adapter slot for Week 2 Managed Proxy (handles Free 3/day and Pro $8/mo without BYOK).
+ * Week 2 Managed Proxy provider (handles Free 3/day and Pro $8/mo without BYOK).
  */
 export class ManagedProxyProvider implements LLMProvider {
   readonly id: LLMProviderId = 'managed_proxy';
   readonly model: string;
   private readonly proxyUrl: string;
   private readonly authToken: string;
+  private readonly clientId: string;
+  private readonly briefSessionId: string;
 
-  constructor(proxyUrl: string, authToken: string, model = 'auto') {
+  constructor(
+    proxyUrl: string,
+    authToken: string,
+    model = 'auto',
+    clientId = '',
+    briefSessionId = '',
+  ) {
     this.proxyUrl = proxyUrl.trim().replace(/\/+$/, '');
     this.authToken = authToken.trim();
     this.model = model;
+    this.clientId = clientId.trim();
+    this.briefSessionId =
+      briefSessionId ||
+      `sess_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
   }
 
   async completeJson(request: LLMCompletionRequest): Promise<LLMCompletionResponse> {
     if (!this.proxyUrl) {
-      throw new LLMProviderError(
-        this.id,
-        'MANAGED_PROXY_NOT_CONFIGURED',
-      );
+      throw new LLMProviderError(this.id, 'MANAGED_PROXY_NOT_CONFIGURED');
     }
 
     const res = await fetch(`${this.proxyUrl}/v1/complete`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...(this.clientId ? { 'X-TabBrief-Client-Id': this.clientId } : {}),
         ...(this.authToken ? { Authorization: `Bearer ${this.authToken}` } : {}),
       },
       body: JSON.stringify({
@@ -258,12 +268,16 @@ export class ManagedProxyProvider implements LLMProvider {
         userPrompt: request.userPrompt,
         temperature: request.temperature ?? 0.2,
         maxTokens: request.maxTokens ?? 4096,
+        briefSessionId: this.briefSessionId,
       }),
       signal: request.signal,
     });
 
     if (!res.ok) {
       const errBody = await safeReadText(res);
+      if (res.status === 429) {
+        throw new LLMProviderError(this.id, 'QUOTA_EXCEEDED', 429);
+      }
       throw new LLMProviderError(
         this.id,
         `Managed Proxy error (${res.status}): ${extractApiErrorMessage(errBody)}`,
@@ -284,7 +298,7 @@ export class ManagedProxyProvider implements LLMProvider {
   }
 }
 
-export function createLLMProvider(settings: AppSettings): LLMProvider {
+export function createLLMProvider(settings: AppSettings, clientId = ''): LLMProvider {
   const model = settings.models[settings.provider];
   switch (settings.provider) {
     case 'openai':
@@ -298,6 +312,7 @@ export function createLLMProvider(settings: AppSettings): LLMProvider {
         settings.credentials.managedProxyUrl,
         settings.credentials.managedAuthToken,
         model,
+        clientId,
       );
   }
 }

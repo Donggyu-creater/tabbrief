@@ -25,6 +25,7 @@ import { getPresetLabel, t, type TranslationKey } from '../core/i18n';
 import {
   deleteBriefFromHistory,
   getDefaultSettings,
+  getOrCreateClientId,
   loadBriefHistory,
   loadSettings,
   saveBriefToHistory,
@@ -244,7 +245,8 @@ export function App() {
         return;
       }
 
-      const llmProvider = createLLMProvider(settings);
+      const clientId = await getOrCreateClientId();
+      const llmProvider = createLLMProvider(settings, clientId);
       const brief = await runComparisonPipeline({
         tabs: extracted,
         preset,
@@ -269,6 +271,9 @@ export function App() {
       }
       if (err instanceof LLMProviderError && err.message === 'MANAGED_PROXY_NOT_CONFIGURED') {
         setErrorMsg(t(lang, 'managedProxyNotReadyError'));
+      } else if (err instanceof LLMProviderError && err.message === 'QUOTA_EXCEEDED') {
+        setErrorMsg(t(lang, 'quotaExceededError'));
+        setUpgradeOpen(true);
       } else {
         setErrorMsg((err as Error).message || 'Unexpected error during brief generation.');
       }
@@ -318,9 +323,13 @@ export function App() {
             >
               <Crown className="h-2.5 w-2.5" />
               <span>
-                {billing.dailyLimit === null
-                  ? 'BYOK'
-                  : `${billing.usedToday}/${billing.dailyLimit}`}
+                {billing.plan === 'pro_lifetime'
+                  ? 'LIFETIME'
+                  : billing.plan === 'pro_monthly'
+                    ? 'PRO'
+                    : billing.dailyLimit === null
+                      ? 'BYOK'
+                      : `${billing.usedToday}/${billing.dailyLimit}`}
               </span>
             </button>
 
@@ -387,6 +396,7 @@ export function App() {
           <BriefResultView
             lang={lang}
             result={activeBrief}
+            settings={settings}
             onBack={() => setActiveBrief(null)}
           />
         )}
@@ -581,9 +591,16 @@ export function App() {
       </main>
 
       <UpgradeModal
-        lang={lang}
+        settings={settings}
+        billing={billing}
         open={upgradeOpen}
         onClose={() => setUpgradeOpen(false)}
+        onLicenseActivated={async (licenseKey) => {
+          await handleSaveSettings({
+            ...settings,
+            credentials: { ...settings.credentials, licenseKey },
+          });
+        }}
       />
     </div>
   );

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TabBrief — Multi-Tab Comparison & Decision Brief",
   "short_name": "TabBrief",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compress dozens of open research tabs into one structured comparison table and decision brief with source highlight links.",
   "icons": {
     "16": "icons/icon16.png",
@@ -35,7 +35,8 @@
   "host_permissions": [
     "https://api.openai.com/*",
     "https://api.anthropic.com/*",
-    "https://generativelanguage.googleapis.com/*"
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:8787/*"
   ],
   "optional_host_permissions": [
     "https://*/*",
