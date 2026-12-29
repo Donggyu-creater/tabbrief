@@ -84,6 +84,24 @@ npm run build
 
 ---
 
+## 🔑 AI API 키 어디서 발급받고 확인하나요?
+
+TabBrief의 BYOK 모드에서는 아래 3곳 중 **마음에 드는 1곳**의 API 키만 있으면 바로 쓸 수 있어요.
+처음 무료로 빠르게 시험해 보고 싶다면 **Google Gemini**를 추천해요!
+
+| AI 서비스 | 발급 페이지 | 키 생김새 | 한눈에 보는 특징 |
+| --- | --- | --- | --- |
+| **Google Gemini** (입문 추천) | [Google AI Studio](https://aistudio.google.com/apikey) | `AIza...` | 구글 계정 로그인 → **API 키 만들기** 클릭하면 무료 티어로 바로 사용 가능 |
+| **OpenAI (ChatGPT)** | [OpenAI Platform](https://platform.openai.com/api-keys) | `sk-proj-...` | 로그인 → **Create new secret key** 클릭 (Billing에서 소액 크레딧 충전 필요) |
+| **Anthropic (Claude)** | [Anthropic Console](https://console.anthropic.com/settings/keys) | `sk-ant-...` | 로그인 → **Create Key** 클릭 (Billing에서 크레딧 충전 필요) |
+
+> **알아두면 좋은 팁**
+> - **이미 발급한 키는 다시 안 보여요**: 보안 때문에 키는 처음 만들 때 한 번만 전체가 표시돼요. 잃어버렸다면 기존 키를 지우고 **새 키를 하나 더 만들면** 됩니다.
+> - **구독과 API는 별개예요**: ChatGPT Plus나 Claude Pro 월 구독과는 별개로, OpenAI/Anthropic API는 콘솔에서 API 크레딧을 충전해야 동작해요. (무료 테스트는 **Google Gemini**가 가장 간편합니다.)
+> - **절대 다른 사람에게 공유하지 마세요**: 발급받은 키는 TabBrief **설정(Settings)** 화면에만 붙여넣고, 채팅이나 GitHub에 올리지 마세요.
+
+---
+
 ## ☁️ 백엔드 서버 실행하기 (Cloud 무료 3회 · 결제 · Notion 연동)
 
 `server/` 폴더에 Hono + TypeScript 백엔드가 함께 들어 있어요. (`tabbrief` 폴더 안에서 실행)
