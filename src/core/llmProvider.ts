@@ -159,7 +159,9 @@ export class GeminiProvider implements LLMProvider {
 
   constructor(apiKey: string, model: string) {
     this.apiKey = apiKey.trim();
-    this.model = model.trim() || 'gemini-2.5-flash';
+    const cleaned = model.trim();
+    this.model =
+      !cleaned || cleaned === 'gemini-2.5-flash' ? 'gemini-3.5-flash-lite' : cleaned;
   }
 
   async completeJson(request: LLMCompletionRequest): Promise<LLMCompletionResponse> {

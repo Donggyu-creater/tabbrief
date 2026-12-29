@@ -95,13 +95,13 @@ describe('comparisonPipeline', () => {
 
     const mockProvider: LLMProvider = {
       id: 'gemini',
-      model: 'gemini-2.5-flash',
+      model: 'gemini-3.5-flash-lite',
       completeJson: vi.fn().mockImplementation(async () => {
         calls += 1;
         if (calls <= 13) {
           return {
             provider: 'gemini',
-            model: 'gemini-2.5-flash',
+            model: 'gemini-3.5-flash-lite',
             text: JSON.stringify({
               entityName: `Tool ${calls}`,
               summary: 'Compact summary',
@@ -115,7 +115,7 @@ describe('comparisonPipeline', () => {
         }
         return {
           provider: 'gemini',
-          model: 'gemini-2.5-flash',
+          model: 'gemini-3.5-flash-lite',
           text: JSON.stringify({
             title: '13 Tools Matrix',
             brief: { tldr: 'All 13 compared', recommendations: [], keyTradeoffs: [] },

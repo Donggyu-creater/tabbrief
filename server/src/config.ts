@@ -32,7 +32,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 
   const defaultModelByProvider: Record<UpstreamProvider, string> = {
     openai: 'gpt-4.1-mini',
-    gemini: 'gemini-2.5-flash',
+    gemini: 'gemini-3.5-flash-lite',
     anthropic: 'claude-3-5-haiku-latest',
   };
 

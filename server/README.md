@@ -51,7 +51,7 @@ npm run build
 | `SESSION_SECRET` | 배포 시 필수 | 32자 이상 랜덤 문자열 |
 | `ALLOWED_ORIGINS` | 선택 | 기본 `*` (운영 시 `chrome-extension://<ID>` 등으로 제한 권장) |
 | `MANAGED_LLM_PROVIDER` | 선택 | `openai` (기본) \| `gemini` \| `anthropic` |
-| `MANAGED_LLM_MODEL` | 선택 | 기본 `gpt-4.1-mini` / `gemini-2.5-flash` / `claude-3-5-haiku-latest` |
+| `MANAGED_LLM_MODEL` | 선택 | 기본 `gpt-4.1-mini` / `gemini-3.5-flash-lite` / `claude-3-5-haiku-latest` |
 | `OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY` | 선택된 프로바이더 필수 | 관리형 프록시 업스트림 API 키 |
 | `FREE_DAILY_LIMIT` | 선택 | 무료 일일 비교표 횟수 (기본 `3`) |
 | `LEMONSQUEEZY_API_KEY` | 결제 시 필수 | Lemon Squeezy API 키 |

@@ -65,13 +65,18 @@ export async function loadSettings(): Promise<AppSettings> {
   const saved = await getRaw<Partial<AppSettings>>(STORAGE_KEYS.settings);
   if (!saved) return defaults;
 
+  const mergedModels = {
+    ...defaults.models,
+    ...(saved.models ?? {}),
+  };
+  if (mergedModels.gemini === 'gemini-2.5-flash') {
+    mergedModels.gemini = defaults.models.gemini;
+  }
+
   return {
     ...defaults,
     ...saved,
-    models: {
-      ...defaults.models,
-      ...(saved.models ?? {}),
-    },
+    models: mergedModels,
     credentials: {
       ...defaults.credentials,
       ...(saved.credentials ?? {}),

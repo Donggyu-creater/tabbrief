@@ -3,14 +3,14 @@ import type { ComparisonPreset, OutputLanguage, UILanguage } from './types';
 export const DEFAULT_MODELS = {
   openai: 'gpt-4.1-mini',
   anthropic: 'claude-sonnet-4-20250514',
-  gemini: 'gemini-2.5-flash',
+  gemini: 'gemini-3.5-flash-lite',
   managed_proxy: 'auto',
 } as const;
 
 export const MODEL_SUGGESTIONS = {
   openai: ['gpt-4.1-mini', 'gpt-4.1', 'gpt-4o-mini'],
   anthropic: ['claude-sonnet-4-20250514', 'claude-3-5-haiku-latest'],
-  gemini: ['gemini-2.5-flash', 'gemini-2.5-pro'],
+  gemini: ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-pro'],
   managed_proxy: ['auto'],
 } as const;
 
