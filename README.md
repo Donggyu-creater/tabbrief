@@ -51,26 +51,28 @@
 ## 🚀 내 컴퓨터 크롬에 설치해서 써보기 (따라 하기)
 
 ### 준비물
+- **Git** (또는 GitHub에서 ZIP 다운로드)
 - **Node.js** (버전 20 이상)
 - **크롬(Chrome) 브라우저**
 - **AI API 키 1개** (BYOK 모드 사용 시) 또는 **TabBrief 백엔드 서버 실행** (Cloud 모드 / Notion 연동 시)
 
-### 1단계: 확장 프로그램 만들기
-터미널(명령 프롬프트)을 열고 아래 명령어를 순서대로 입력해요.
+### 1단계: 코드 내려받고 확장 프로그램 만들기
+터미널(Windows 명령 프롬프트 `CMD` / PowerShell / macOS 터미널)을 열고 아래 4줄을 그대로 복사해서 실행해요.
 
 ```bash
-# 1. 필요한 부품(패키지) 설치하기
+git clone https://github.com/Donggyu-creater/tabbrief.git
+cd tabbrief
 npm install
-
-# 2. 크롬에 넣을 완성본(dist 폴더) 만들기
 npm run build
 ```
+
+> **팁**: `cd tabbrief`로 프로젝트 폴더 안에 들어가야 `package.json`을 찾을 수 있어요.
 
 ### 2단계: 크롬에 불러오기
 1. 크롬 주소창에 `chrome://extensions` 를 입력하고 엔터를 눌러요.
 2. 오른쪽 위에 있는 **개발자 모드(Developer mode)** 스위치를 켜요.
 3. 왼쪽 위에 나타나는 **압축해제된 확장 프로그램을 로드합니다(Load unpacked)** 버튼을 눌러요.
-4. 방금 만들어진 **`dist` 폴더**를 선택하면 설치 끝! 🎉
+4. 방금 만들어진 **`tabbrief\dist` 폴더**를 선택하면 설치 끝! 🎉
 
 ### 3단계: 사용해 보기
 1. 비교하고 싶은 웹사이트를 크롬 탭에 여러 개 띄워 놓아요.
@@ -84,13 +86,18 @@ npm run build
 
 ## ☁️ 백엔드 서버 실행하기 (Cloud 무료 3회 · 결제 · Notion 연동)
 
-`server/` 폴더에 Hono + TypeScript 백엔드가 함께 들어 있어요.
+`server/` 폴더에 Hono + TypeScript 백엔드가 함께 들어 있어요. (`tabbrief` 폴더 안에서 실행)
 
 ```bash
 cd server
 npm install
-cp .env.example .env
-# .env에 LLM API 키, Lemon Squeezy, Notion OAuth 값을 입력한 뒤 실행
+```
+
+그다음 환경 변수 설정 파일을 복사하고(`.env.example` → `.env`), LLM API 키·Lemon Squeezy·Notion OAuth 값을 채운 뒤 실행하세요:
+- **Windows CMD**: `copy .env.example .env`
+- **macOS / Linux / PowerShell**: `cp .env.example .env`
+
+```bash
 npm run dev
 ```
 
